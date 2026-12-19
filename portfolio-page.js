@@ -101,13 +101,16 @@ function renderPortfolio(account, prices) {
   // --- Summary cards ---
   holdingsValue = roundMoney(holdingsValue);
   const total = roundMoney(account.cash + holdingsValue);
-  const overall = roundMoney(total - STARTING_CASH);
+  const started = startingCashOf(account);
+  const overall = roundMoney(total - started);
   const unrealised = roundMoney(holdingsValue - holdingsCost);
 
   document.querySelector("#sum-total").textContent = displayMoney(total);
   const returnEl = document.querySelector("#sum-return");
-  setChange(returnEl, overall, (overall / STARTING_CASH) * 100);
-  returnEl.textContent += ` since you started with ${displayMoney(STARTING_CASH)}`;
+  setChange(returnEl, overall, (overall / started) * 100);
+  returnEl.textContent += ` since you started with ${displayMoney(started)}`;
+  document.querySelector("#value-start").textContent = `Dashed line = your ${startingCashText(account)} start`;
+  document.querySelector("#start-now").textContent = startingCashText(account);
 
   document.querySelector("#sum-holdings").textContent = displayMoney(holdingsValue);
   const holdingsPl = document.querySelector("#sum-holdings-pl");
@@ -323,11 +326,11 @@ function buildValuePoints(account, series, currentTotal) {
     if (p.date >= startDate) dates.add(p.date);
   }));
 
-  let cash = STARTING_CASH;
+  let cash = startingCashOf(account);
   const shares = {};
   const lastTradePrice = {};
   let next = 0;
-  const points = [{ label: startDate, value: STARTING_CASH }];
+  const points = [{ label: startDate, value: cash }];
 
   [...dates].sort().forEach((date) => {
     // Apply every trade made on or before this day
@@ -385,10 +388,11 @@ async function drawValueChart(account, currentTotal) {
     ? "Some price history couldn't load right now, so parts of this chart use your trade prices instead."
     : (points.length <= 3 ? "Just getting started: a new point is added after each US trading day." : "");
 
-  // Draw it: a green (up) or red (down) line vs a dashed line at your US$100,000 start
+  // Draw it: a green (up) or red (down) line vs a dashed line at your starting money
+  const started = startingCashOf(account);
   const css = getComputedStyle(document.documentElement);
   const colour = (name) => css.getPropertyValue(name).trim();
-  const lineColour = colour(currentTotal >= STARTING_CASH ? "--gain" : "--loss");
+  const lineColour = colour(currentTotal >= started ? "--gain" : "--loss");
 
   if (valueChart) valueChart.destroy();
   valueChart = new Chart(document.querySelector("#value-chart"), {
@@ -406,7 +410,7 @@ async function drawValueChart(account, currentTotal) {
           tension: 0.25,
         },
         {
-          data: points.map(() => STARTING_CASH),
+          data: points.map(() => started),
           borderColor: colour("--text-muted"),
           borderDash: [6, 6],
           borderWidth: 1,
@@ -558,14 +562,22 @@ document.querySelector("#csv-trades").addEventListener("click", () => {
 });
 
 // ===== Reset practice account =====
-// Asks first (on the page, not a pop-up), then starts you again with US$100,000
+// Asks first (on the page, not a pop-up), then starts you again with the same starting money
 const resetBtn = document.querySelector("#reset-btn");
 const resetConfirm = document.querySelector("#reset-confirm");
 
 resetBtn.addEventListener("click", () => {
+  document.querySelector("#reset-amount").textContent = startingCashText(getAccount());
   resetBtn.hidden = true;
   resetConfirm.hidden = false;
 });
+
+// After any fresh start: clear this month's leaderboard score (it belonged to the old portfolio) and show the new one
+function showFreshStart() {
+  if (typeof computeSteadiness === "function") saveLeaderboardScore(computeSteadiness([], getAccount()));
+  loadPortfolio();
+  window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
 
 resetConfirm.addEventListener("click", (event) => {
   if (event.target.closest("#reset-cancel")) {
@@ -577,7 +589,100 @@ resetConfirm.addEventListener("click", (event) => {
     resetAccount();
     resetConfirm.hidden = true;
     resetBtn.hidden = false;
-    loadPortfolio();
-    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    showFreshStart();
+  }
+});
+
+// ===== Choose your starting money =====
+// Type S$ or US$, see both, confirm, then start a fresh portfolio. Trades always happen in US$.
+const startForm = document.querySelector("#start-form");
+const startAmount = document.querySelector("#start-amount");
+const startCurrency = document.querySelector("#start-currency");
+const startPreview = document.querySelector("#start-preview");
+const startConfirm = document.querySelector("#start-confirm");
+let pendingStart = null;   // the amount waiting for you to press Yes
+
+const sgdRate = () => (fxRates && fxRates.rates && fxRates.rates.SGD) || null;   // S$ for US$1
+const twoDp = (n) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+// What you typed, checked and converted → { usd, startedAs, text } or { error }
+function readStart() {
+  const symbol = startCurrency.value === "SGD" ? "S$" : "US$";
+  const amount = roundMoney(Number(startAmount.value));
+  if (startAmount.value.trim() === "" || !(amount >= START_MIN && amount <= START_MAX)) {
+    return { error: `Enter an amount from ${symbol}${START_MIN.toLocaleString("en-US")} to ${symbol}${START_MAX.toLocaleString("en-US")}.` };
+  }
+  const rate = sgdRate();
+  if (symbol === "S$") {
+    if (!rate) return { error: "Exchange rates couldn't load right now. Please enter US dollars instead." };
+    const usd = roundMoney(amount / rate);
+    return { usd, startedAs: { amount, currency: "SGD" }, text: `S$${twoDp(amount)} = US$${twoDp(usd)}` };
+  }
+  return { usd: amount, startedAs: null, text: rate ? `US$${twoDp(amount)} = S$${twoDp(amount * rate)}` : `US$${twoDp(amount)}` };
+}
+
+function showStartPreview(text, isError) {
+  startPreview.textContent = text || "\u00a0";
+  startPreview.classList.toggle("down", Boolean(isError));
+  startAmount.setAttribute("aria-invalid", Boolean(isError));
+}
+
+function closeStartConfirm() {
+  pendingStart = null;
+  startConfirm.hidden = true;
+}
+
+function updateStartPreview() {
+  closeStartConfirm();
+  if (startAmount.value.trim() === "") {
+    showStartPreview("");
+    return;
+  }
+  const start = readStart();
+  const rate = sgdRate();
+  showStartPreview(start.error || `${start.text}${rate ? ` (US$1 = S$${rate.toFixed(4)}, ${valueLabel(fxRates.date)})` : ""}`, start.error);
+}
+
+// Without exchange rates, only US dollars can be used
+function updateStartCurrency() {
+  const sgd = startCurrency.querySelector('[value="SGD"]');
+  sgd.disabled = !sgdRate();
+  if (sgd.disabled) startCurrency.value = "USD";
+}
+
+startAmount.addEventListener("input", updateStartPreview);
+startCurrency.addEventListener("change", updateStartPreview);
+window.addEventListener("currencychange", () => {
+  updateStartCurrency();
+  if (!pendingStart) updateStartPreview();
+});
+
+startForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const start = readStart();
+  if (start.error) {
+    closeStartConfirm();
+    showStartPreview(start.error, true);
+    startAmount.focus();
+    return;
+  }
+  pendingStart = start;
+  document.querySelector("#start-confirm-amount").textContent = start.text;
+  startConfirm.hidden = false;
+  startConfirm.focus();
+});
+
+startConfirm.addEventListener("click", (event) => {
+  if (event.target.closest("#start-cancel")) {
+    closeStartConfirm();
+    startAmount.focus();
+    return;
+  }
+  if (event.target.closest("#start-yes") && pendingStart) {
+    resetAccount(pendingStart.usd, pendingStart.startedAs);
+    closeStartConfirm();
+    startAmount.value = "";
+    showStartPreview("Done. Your fresh portfolio is ready.");
+    showFreshStart();
   }
 });

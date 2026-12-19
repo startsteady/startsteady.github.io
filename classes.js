@@ -165,7 +165,7 @@ async function showStudents(item, button) {
         </tbody>
       </table>
     </div>
-    <p class="ch-status">Progress updates when a student uses the site while logged in. A score only shows once they qualify for this month's leaderboard (3+ holdings, US$10,000+ invested, 10+ trading days).</p>
+    <p class="ch-status">Progress updates when a student uses the site while logged in. A score only shows once they qualify for this month's leaderboard (3+ holdings, 10%+ of their starting money invested, 10+ trading days).</p>
     <button type="button" class="range-btn" data-action="csv">Download as CSV</button>`;
 }
 
@@ -198,7 +198,7 @@ async function showLeaderboard(item, button) {
   panel.innerHTML = `
     <p class="label">${clsEsc(clsMonthName())}</p>
     ${table}
-    <p class="ch-status">Same Steadiness score as the main leaderboard: this month's return ÷ how much the portfolio swung each day. To qualify: 3+ holdings, US$10,000+ invested and 10+ trading days this month. Visit your <a href="portfolio.html" class="card-link">Portfolio</a> to update your score.</p>`;
+    <p class="ch-status">Same Steadiness score as the main leaderboard: this month's return ÷ how much the portfolio swung each day. To qualify: 3+ holdings, 10%+ of your starting money invested and 10+ trading days this month. Visit your <a href="portfolio.html" class="card-link">Portfolio</a> to update your score.</p>`;
 }
 
 function downloadCsv(item) {

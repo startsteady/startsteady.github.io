@@ -337,7 +337,7 @@ async function updatePortfolioCard() {
 
   document.querySelector("#pf-note").textContent = symbols.length
     ? `${symbols.length} holding${symbols.length === 1 ? "" : "s"} · ${displayMoney(account.cash)} cash · practice money`
-    : "US$100,000 of practice money to start";
+    : `${startingCashText(account)} of practice money to start`;
 }
 
 window.addEventListener("pageshow", updatePortfolioCard);

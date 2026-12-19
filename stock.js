@@ -906,6 +906,12 @@ function showTradeMessage(text, isError) {
 
 function updateTradePreview() {
   const n = tradeNumbers();
+  const cash = getAccount().cash;
+  // One share can cost more than a small account has: say that part of a share is fine
+  if (n && tradeSide === "buy" && tradeUnit === "shares" && n.total > cash && n.price > cash && cash >= 1) {
+    showTradeMessage(`One share costs ${practiceMoney(n.price)}, more than your ${practiceMoney(cash)} practice cash. That's OK: you can buy part of a share. Choose Dollars and type how much to put in.`);
+    return;
+  }
   showTradeMessage(n ? `≈ ${n.shares} share${n.shares === 1 ? "" : "s"} × ${practiceMoney(n.price)} = ${practiceMoney(n.total)}` : "");
 }
 

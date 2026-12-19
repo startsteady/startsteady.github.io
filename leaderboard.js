@@ -3,7 +3,7 @@
 // Smooth, steady growth scores well; a lucky all-in bet with wild swings scores badly.
 // Your score is saved to your own account row; others only see it if you opt in (Account page).
 
-const LB_RULES = { minHoldings: 3, minInvested: 10000, minDays: 10 };
+const LB_RULES = { minHoldings: 3, minInvestedShare: 0.1, minDays: 10 };   // 0.1 = 10% of the money you started with
 const LB_MIN_SWING = 0.25;   // % — stops a near-zero swing from producing a silly score
 
 // This month in Singapore time, e.g. "2026-12" (the leaderboard resets at midnight SGT on the 1st)
@@ -32,7 +32,8 @@ function computeSteadiness(points, account, month = leaderboardMonth()) {
   const invested = held.reduce((sum, s) => sum + account.holdings[s].cost, 0);
   const missing = [];
   if (held.length < LB_RULES.minHoldings) missing.push(`hold at least ${LB_RULES.minHoldings} different investments (you have ${held.length})`);
-  if (invested < LB_RULES.minInvested) missing.push(`have at least US$${LB_RULES.minInvested.toLocaleString("en-US")} invested`);
+  const minInvested = startingCashOf(account) * LB_RULES.minInvestedShare;
+  if (invested < minInvested) missing.push(`have at least ${LB_RULES.minInvestedShare * 100}% of your starting money invested (US$${minInvested.toLocaleString("en-US", { maximumFractionDigits: 2 })})`);
   if (inMonth.length < LB_RULES.minDays) missing.push(`${LB_RULES.minDays} trading days of data this month (you have ${inMonth.length})`);
 
   // Daily returns, their average size of swing (standard deviation), and the month's return

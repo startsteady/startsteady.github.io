@@ -3370,3 +3370,48 @@ canvas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ===== Choose your starting money (Portfolio page) ===== */
+.start-card {
+  max-width: 720px;
+}
+.start-intro {
+  margin: 0 0 16px;
+  line-height: 1.6;
+}
+.start-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+.start-field {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.start-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.start-field .trade-input,
+.start-field .currency-select {
+  width: 100%;
+  height: 46px;
+  margin: 0;
+  box-sizing: border-box;
+}
+.start-btn {
+  flex: 0 0 auto;
+  height: 46px;
+}
+#start-preview {
+  margin-top: 12px;
+}
+@media (max-width: 640px) {
+  .start-field,
+  .start-btn {
+    flex: 1 1 100%;
+  }
+}

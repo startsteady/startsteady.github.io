@@ -105,7 +105,7 @@
       <section class="markets-section" aria-labelledby="value-title">
         <div class="section-head">
           <h2 id="value-title" class="stats-title">Value over time</h2>
-          <span class="section-note">Dashed line = your US$100,000 start</span>
+          <span id="value-start" class="section-note">Dashed line = what you started with</span>
         </div>
         <div class="card value-card">
           <div class="value-chart-wrap">
@@ -168,11 +168,46 @@
         <button type="button" id="csv-trades" class="range-btn">Trade history (CSV)</button>
       </div>
 
+      <!-- Choose your starting money (portfolio-page.js) -->
+      <section class="markets-section" id="starting-money" aria-labelledby="start-title">
+        <div class="section-head">
+          <h2 id="start-title" class="stats-title">Starting money</h2>
+          <span class="section-note">You started with <span id="start-now">US$100,000</span></span>
+        </div>
+        <div class="card start-card">
+          <p class="start-intro">Want it to feel real? Practise with the amount you actually plan to invest. Changing it starts a fresh portfolio, so you can't top up halfway.</p>
+          <form id="start-form" class="start-form" novalidate>
+            <div class="start-field">
+              <label for="start-amount">Amount</label>
+              <input id="start-amount" class="trade-input" type="number" min="100" max="1000000" step="0.01" inputmode="decimal" placeholder="e.g. 2000" autocomplete="off" aria-describedby="start-preview start-help">
+            </div>
+            <div class="start-field">
+              <label for="start-currency">Currency</label>
+              <select id="start-currency" class="currency-select">
+                <option value="SGD">S$ · Singapore dollars</option>
+                <option value="USD">US$ · US dollars</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-gold start-btn">Review</button>
+          </form>
+          <p id="start-preview" class="trade-preview" aria-live="polite">&nbsp;</p>
+          <p id="start-help" class="trade-note">From 100 to 1,000,000. US stocks are priced in US dollars, so Singapore dollars are converted once, at the latest reference rate, when you start. Practice money only.</p>
+          <div id="start-confirm" class="trade-confirm reset-confirm" tabindex="-1" role="group" aria-labelledby="start-question" hidden>
+            <p><strong id="start-question">Start a fresh portfolio with <span id="start-confirm-amount"></span>?</strong><br>
+            This permanently deletes all your practice holdings and trade history, and clears this month's leaderboard score. Your lessons and badges stay. It can't be undone.</p>
+            <div class="trade-confirm-btns">
+              <button type="button" id="start-yes" class="btn-danger">Yes, start fresh</button>
+              <button type="button" id="start-cancel" class="range-btn">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Reset practice account -->
       <div class="reset-row">
         <button type="button" id="reset-btn" class="range-btn reset-btn">Reset practice account</button>
         <div id="reset-confirm" class="trade-confirm reset-confirm" hidden>
-          <p><strong>Start again with US$100,000?</strong><br>
+          <p><strong>Start again with <span id="reset-amount">the same amount</span>?</strong><br>
           This permanently deletes all your practice holdings and trade history on this device. It can't be undone.</p>
           <div class="trade-confirm-btns">
             <button type="button" id="reset-yes" class="btn-danger">Yes, reset</button>

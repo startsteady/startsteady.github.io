@@ -74,7 +74,7 @@ async function renderLeaderboard() {
     <p class="ch-group-blurb">Ranked by <strong>Steadiness score</strong>: this month's return ÷ how much the portfolio swung each day. Steady, spread-out investing beats a lucky big bet. Resets on the 1st of each month.</p>
     ${table}
     <p class="lb-you">${await lbYourPosition()}</p>
-    <p class="ch-status">To qualify: ${LB_RULES.minHoldings}+ holdings, US$${LB_RULES.minInvested.toLocaleString("en-US")}+ invested and ${LB_RULES.minDays}+ trading days this month. A friendly practice leaderboard, for fun and learning. <a href="lesson.html?id=risk-volatility" class="card-link">Level: Risk, ups and downs →</a></p>`;
+    <p class="ch-status">To qualify: ${LB_RULES.minHoldings}+ holdings, ${LB_RULES.minInvestedShare * 100}%+ of your starting money invested and ${LB_RULES.minDays}+ trading days this month. A friendly practice leaderboard, for fun and learning. <a href="lesson.html?id=risk-volatility" class="card-link">Level: Risk, ups and downs →</a></p>`;
 }
 
 window.addEventListener("authchange", renderLeaderboard);
