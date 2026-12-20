@@ -53,7 +53,7 @@ registerLesson({
           <li>Invest <strong>regularly</strong> and think in years, not days</li>
           <li>Stick to your plan when markets get scary</li>
         </ul>
-        <p>That's what The Trading Room is for: practising these habits with pretend money, so they're second nature when it's real.</p>`
+        <p>That's what Start Steady is for: practising these habits with pretend money, so they're second nature when it's real.</p>`
     }
   ],
 

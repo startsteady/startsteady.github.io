@@ -1,5 +1,5 @@
 // ===== Level 19 · Investing basics: Reading a stock page =====
-// Matches the stats shown on The Trading Room's stock page (stock.js). Definitions follow standard usage;
+// Matches the stats shown on Start Steady's stock page (stock.js). Definitions follow standard usage;
 // market cap per MAS MoneySense (Guide to shares). Examples calculated in code.
 
 registerLesson({

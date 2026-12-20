@@ -554,11 +554,11 @@ function downloadCSV(filename, rows) {
 
 document.querySelector("#csv-holdings").addEventListener("click", () => {
   const prices = (lastAllocation && lastAllocation.prices) || {};
-  downloadCSV(`trading-room-holdings-${csvDate()}.csv`, holdingsRows(getAccount(), prices));
+  downloadCSV(`start-steady-holdings-${csvDate()}.csv`, holdingsRows(getAccount(), prices));
 });
 
 document.querySelector("#csv-trades").addEventListener("click", () => {
-  downloadCSV(`trading-room-trades-${csvDate()}.csv`, tradeRows(getAccount()));
+  downloadCSV(`start-steady-trades-${csvDate()}.csv`, tradeRows(getAccount()));
 });
 
 // ===== Reset practice account =====

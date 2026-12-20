@@ -53,7 +53,7 @@ registerLesson({
       title: "Keep expectations realistic",
       body: `
         <p>The 5% and 7% figures here are just examples. Real investments don't grow smoothly every year. Some years are up a lot, some are down. Nothing is guaranteed.</p>
-        <p>Compounding rewards patience, not speed. It's the opposite of trying to get rich quickly, and that's exactly the habit The Trading Room wants to build.</p>`
+        <p>Compounding rewards patience, not speed. It's the opposite of trying to get rich quickly, and that's exactly the habit Start Steady wants to build.</p>`
     }
   ],
 

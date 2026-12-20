@@ -45,7 +45,7 @@ registerLesson({
       title: "Investing, not gambling",
       body: `
         <p>MoneySense puts it simply: buying shares <strong>without research is gambling, not investing</strong>.</p>
-        <p>Before you buy, understand what the company does, how it makes money, and why you think it'll be worth more in the future. In The Trading Room, you can practise all of this with <strong>pretend money</strong> first, with no real risk.</p>`
+        <p>Before you buy, understand what the company does, how it makes money, and why you think it'll be worth more in the future. On Start Steady, you can practise all of this with <strong>pretend money</strong> first, with no real risk.</p>`
     }
   ],
 
