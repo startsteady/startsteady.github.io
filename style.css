@@ -3734,3 +3734,8 @@ canvas {
 #share-status {
   margin: 10px 0 0;
 }
+
+/* Portfolio: link from the top of the page to the starting-money section */
+.start-jump { margin-top: 8px; color: var(--text-muted); }
+.start-jump a { color: var(--text); text-decoration: underline; }
+#starting-money { scroll-margin-top: 90px; }
