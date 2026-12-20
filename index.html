@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Trading Room</title>
-    <meta name="description" content="A free practice investing simulator and money lessons for young Singaporeans. Learn to invest sensibly with practice money, not real money.">
+    <title>Start Steady: learn money, practise investing</title>
+    <meta name="description" content="Learn money. Practise investing. No real cash. Free money lessons and a practice investing account for young Singaporeans.">
 
     <!-- Fonts: Cormorant Garamond (headings), Fraunces (numbers), Lato (text) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
     <!-- ===== Top navigation bar ===== -->
     <header class="site-header">
       <div class="header-inner">
-        <a href="index.html" class="logo">The Trading Room</a>
+        <a href="index.html" class="logo">Start Steady</a>
         <nav class="nav" aria-label="Main">
           <a href="index.html" class="nav-link active" aria-current="page">Home</a>
           <a href="markets.html" class="nav-link">Markets</a>
@@ -49,7 +49,7 @@
       <div class="home-hero">
         <div class="home-greet">
           <p class="label">Hello,</p>
-          <h1 class="greeting">Aayush</h1>
+          <h1 class="greeting">there</h1>
         </div>
 
         <!-- Practice portfolio summary (sample figures for now: the real one comes in Block 4) -->
@@ -69,6 +69,9 @@
         </form>
       </div>
 
+      <!-- Start here: three first steps for new visitors (filled in by home-learn.js, hidden once done) -->
+      <section id="start-here" class="card start-here" aria-labelledby="start-here-title" hidden></section>
+
       <!-- Continue learning (filled in by home-learn.js) -->
       <section id="continue-learning" class="card continue-learning" aria-label="Continue learning"></section>
 
@@ -85,6 +88,7 @@
       <section class="dashboard-news" aria-labelledby="news-title">
         <h2 id="news-title" class="stats-title">News for your stocks</h2>
         <div id="dash-news" class="news-list"></div>
+        <p class="see-all"><a href="articles.html" class="card-link">See more articles by company →</a></p>
       </section>
 
     </main>

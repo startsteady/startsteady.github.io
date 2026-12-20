@@ -152,6 +152,11 @@ function guess(saysScam) {
 }
 
 function showScore() {
+  try {
+    localStorage.setItem("scamGameDone", "1");   // ticks off step 3 of "Start here" on Home
+  } catch (error) {
+    console.warn(error);
+  }
   const total = order.length;
   const message = correct === total ? "Perfect! Scammers will have a hard time with you."
     : correct >= total - 2 ? "Great eye. Keep checking before you click."

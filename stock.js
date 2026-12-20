@@ -136,7 +136,7 @@ function renderQuote(symbol, q, profile, m, peers) {
   quoteResult.hidden = false;
   loadChart(symbol);
   loadNews(symbol);
-  document.title = `${symbol} · The Trading Room`;
+  document.title = `${symbol} · Start Steady`;
 }
 
 // ===== Show a simple message in the result box =====
@@ -626,7 +626,7 @@ async function loadNews(symbol) {
       return;
     }
 
-    box.innerHTML = "";
+    box.innerHTML = `<p class="see-all"><a class="card-link" href="articles.html?symbol=${encodeURIComponent(symbol)}">More articles about ${symbol} →</a></p>`;
     top.forEach((n) => {
       const link = document.createElement("a");
       link.className = "news-item";
@@ -643,7 +643,7 @@ async function loadNews(symbol) {
       meta.textContent = `${n.source} · ${timeAgo(n.datetime)}`;
 
       link.append(headline, meta);
-      box.append(link);
+      box.lastElementChild.before(link);   // keeps the "More articles" link at the bottom
     });
   } catch (error) {
     console.error(error);

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articles · Start Steady</title>
+    <meta name="description" content="Recent articles about the companies you're interested in, from other publishers. Filter by company.">
+
+    <!-- Fonts: Cormorant Garamond (headings), Fraunces (numbers), Lato (text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Fraunces:opsz,wght@9..144,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="sync.js" defer></script>
+    <script src="pins.js" defer></script>
+    <script src="portfolio.js" defer></script>
+    <script src="search-suggest.js" defer></script>
+    <script src="articles.js" defer></script>
+  </head>
+  <body>
+
+    <!-- ===== Top navigation bar ===== -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">Start Steady</a>
+        <nav class="nav" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="markets.html" class="nav-link">Markets</a>
+          <a href="portfolio.html" class="nav-link">Portfolio</a>
+          <a href="learn.html" class="nav-link">Learn</a>
+          <a href="challenges.html" class="nav-link">Challenges</a>
+          <button type="button" class="theme-toggle" aria-label="Switch theme">☀</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="markets-head">
+        <p class="label">Read up</p>
+        <h1 class="greeting">Articles</h1>
+        <p class="markets-intro">Recent articles about the companies you're interested in. Pick a company to see only its articles.</p>
+      </div>
+
+      <!-- Add a company (suggestions from search-suggest.js; data-pick = add it here instead of opening its page) -->
+      <form class="search" role="search" data-pick>
+        <label for="search-input" class="sr-only">Add a company</label>
+        <input id="search-input" type="search" placeholder="Add a company, e.g. Nike" autocomplete="off">
+        <button type="submit" class="btn-gold">Add</button>
+      </form>
+
+      <section class="markets-section" aria-labelledby="articles-title">
+        <div class="section-head">
+          <h2 id="articles-title" class="stats-title">Latest articles</h2>
+          <span class="section-note">Last 14 days</span>
+        </div>
+        <p id="article-hint" class="article-hint"></p>
+        <div id="company-filters" class="range-buttons sector-filters" role="group" aria-label="Filter by company"></div>
+        <p id="article-status" class="article-hint" role="status"></p>
+        <div id="article-list" class="news-list"></div>
+        <div class="article-actions">
+          <button type="button" id="article-more" class="range-btn" hidden>Show more</button>
+          <button type="button" id="article-remove" class="range-btn" hidden></button>
+        </div>
+      </section>
+
+      <section class="card article-tips" aria-labelledby="tips-title">
+        <h2 id="tips-title" class="stats-title">Before you act on an article</h2>
+        <ul>
+          <li><strong>Is it news or an opinion?</strong> "Sales rose 5%" is a fact you can check. "This stock will double" is a guess.</li>
+          <li><strong>Who wrote it, and what do they gain?</strong> Some writers own the stock or are paid to promote it.</li>
+          <li><strong>Has the price already moved?</strong> By the time you read it, other investors have usually read it too.</li>
+        </ul>
+        <p>These articles are written by other publishers and open on their websites. We don't write, check or endorse them. We try to leave out headlines that tell you what to buy or sell, but some may slip through. Showing a company isn't a suggestion to buy it.</p>
+        <p><a href="lesson.html?id=researching-a-company" class="card-link">Level: how to research a company →</a></p>
+      </section>
+    </main>
+
+  </body>
+</html>

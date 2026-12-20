@@ -28,6 +28,13 @@
   let activeIndex = -1;
 
   function go(symbol) {
+    // On the Articles page the box adds a company to the filter instead (<form class="search" data-pick>)
+    if ("pick" in form.dataset) {
+      const match = results.find((r) => r.symbol === symbol);
+      close();
+      form.dispatchEvent(new CustomEvent("symbolpick", { detail: { symbol, name: match ? match.description : "" } }));
+      return;
+    }
     window.location.href = `stock.html?symbol=${encodeURIComponent(symbol)}`;
   }
 

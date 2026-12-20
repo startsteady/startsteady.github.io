@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch: what Start Steady is · Start Steady</title>
+    <meta name="description" content="A two-minute look at Start Steady: why it exists, what's inside, and how it can help people in Singapore learn how to invest.">
+
+    <!-- Fonts: Cormorant Garamond (headings), Fraunces (numbers), Lato (text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Fraunces:opsz,wght@9..144,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="auth.js" defer></script>
+  </head>
+  <body>
+
+    <!-- ===== Top navigation bar ===== -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">Start Steady</a>
+        <nav class="nav" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="markets.html" class="nav-link">Markets</a>
+          <a href="portfolio.html" class="nav-link">Portfolio</a>
+          <a href="learn.html" class="nav-link">Learn</a>
+          <a href="challenges.html" class="nav-link">Challenges</a>
+          <button type="button" class="theme-toggle" aria-label="Switch theme">☀</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container video-page">
+      <div class="markets-head">
+        <p class="label">2-minute video</p>
+        <h1 class="greeting">What Start Steady is</h1>
+        <p class="markets-intro">Our aim is to help Singaporeans learn how to invest. Here's what's inside, and how it can help.</p>
+      </div>
+
+      <section aria-label="Video">
+        <video class="site-video" controls playsinline preload="metadata" poster="media/start-steady-overview.jpg" aria-label="What Start Steady is and how it works, a silent video with captions">
+          <source src="media/start-steady-overview.mp4" type="video/mp4">
+          Your browser can't play this video. The same content is written out below.
+        </video>
+        <p class="video-note">There's no sound, so you can watch it anywhere. The companies, prices and messages shown are made up.</p>
+      </section>
+
+      <section class="card legal-card" aria-labelledby="transcript-title">
+        <h2 id="transcript-title">What the video says</h2>
+        <ol>
+          <li><strong>Our aim: help Singaporeans learn how to invest.</strong> Investing can feel confusing, or like something for other people. Here you learn the basics in plain English, then practise with pretend money before you ever use your own.</li>
+          <li><strong>Why learning first matters.</strong> In 2025, people in Singapore lost about $913 million to scams (Singapore Police Force, Annual Scam and Cybercrime Brief 2025). Hot tips and viral videos can make investing look like a game. Start Steady teaches steady investing, not gambling.</li>
+          <li><strong>Start here.</strong> Three small steps show you how it all works. You don't need an account.</li>
+          <li><strong>Learn.</strong> There are 48 short levels on budgeting, credit, insurance, scams, investing and Singapore money. Each is a few plain-English cards with sources you can check. Quick questions explain why an answer is right.</li>
+          <li><strong>Made for Singapore.</strong> Levels cover CPF, housing, tax and money during NS.</li>
+          <li><strong>Practise.</strong> Invest with pretend money, so you learn by doing. Buy a company or a fund, and see how its value goes up and down over time. If it goes wrong, you lose nothing real.</li>
+          <li><strong>Build good habits.</strong> Badges reward patience and spreading your money, not big bets.</li>
+          <li><strong>Play.</strong> Practise spotting scams, or play your money life from 19 to 30. Calculators and a glossary help with the rest.</li>
+          <li><strong>For teachers and groups.</strong> Start a class, share its code and follow everyone's Learn progress. The class leaderboard rewards steady investing. Teachers never see emails, portfolios or trades.</li>
+          <li><strong>How it can help people in Singapore.</strong> Learn how investing works, step by step. Make beginner mistakes with pretend money. Learn the warning signs of a scam. Understand CPF, tax, housing and NS pay. It's free to use, with no ads and no broker links.</li>
+        </ol>
+        <p>Practice money only. Not financial advice. Start Steady is an independent student project.</p>
+        <div class="video-actions">
+          <a href="lesson.html?id=budgeting" class="btn-gold">Start the first lesson →</a>
+          <a href="index.html" class="range-btn">Go to Home</a>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>

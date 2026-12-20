@@ -67,6 +67,78 @@ function renderContinueLearning() {
     </div>`;
 }
 
+// ===== "Start here": three first steps for new visitors =====
+// Ticks itself off as you go. Gone once all three are done, once you hide it, or once you clearly know your way around.
+const START_HIDDEN_KEY = "startHereHidden";
+const SCAM_DONE_KEY = "scamGameDone";   // set by scam-game.js when you reach the score screen
+
+function storedFlag(key) {
+  try {
+    return localStorage.getItem(key) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function renderStartHere() {
+  const card = document.querySelector("#start-here");
+  if (!card) return;
+
+  const passed = LESSONS.filter((lesson) => starsEarned(lesson.id) > 0).length;
+  const first = nextLevel() || LESSONS[0];
+  const steps = [
+    { done: passed > 0, title: "Learn one thing", time: `${first.minutes} min`,
+      text: "Read a few short cards, then try a 5-question quiz.",
+      href: `lesson.html?id=${first.id}`, label: "Start the first lesson" },
+    { done: getAccount().trades.length > 0, title: "Make a practice trade", time: "3 min",
+      text: "Pick any company, choose an amount and press Buy. It's pretend money, so you can't lose a cent.",
+      href: "markets.html", label: "Choose a company" },
+    { done: storedFlag(SCAM_DONE_KEY), title: "Spot the scam", time: "4 min",
+      text: "Ten messages. Which ones are trying to trick you?",
+      href: "scam-game.html", label: "Play the game" },
+  ];
+  const doneCount = steps.filter((step) => step.done).length;
+  card.hidden = doneCount === steps.length || passed >= 5 || storedFlag(START_HIDDEN_KEY);
+  if (card.hidden) return;
+
+  const current = steps.findIndex((step) => !step.done);
+  card.innerHTML = `
+    <div class="sh-head">
+      <div>
+        <p class="label">New here?</p>
+        <h2 id="start-here-title" class="cl-title">Start here</h2>
+        <p class="cl-summary">Learn money. Practise investing. No real cash. Three small steps show you how it all works.</p>
+      </div>
+      <a class="range-btn sh-video" href="video.html">▶ Watch the video</a>
+    </div>
+    <ol class="sh-steps">
+      ${steps.map((step, i) => `
+        <li class="sh-step${step.done ? " is-done" : ""}">
+          <span class="sh-mark" aria-hidden="true">${step.done ? "✓" : i + 1}</span>
+          <h3 class="sh-title">${step.title}${step.done ? ` <span class="sr-only">(done)</span>` : ""} <span class="sh-time">${step.time}</span></h3>
+          <p class="sh-text">${step.text}</p>
+          ${step.done ? `<p class="sh-done">Done</p>` : `<a class="${i === current ? "btn-gold" : "range-btn"} sh-btn" href="${step.href}">${step.label} →</a>`}
+        </li>`).join("")}
+    </ol>
+    <div class="sh-foot">
+      <span>${doneCount} of ${steps.length} done. You don't need an account.</span>
+      <button type="button" class="sh-hide" data-start-hide>Hide this</button>
+    </div>`;
+}
+
+document.querySelector("#start-here")?.addEventListener("click", (event) => {
+  if (!event.target.closest("[data-start-hide]")) return;
+  localStorage.setItem(START_HIDDEN_KEY, "1");
+  renderStartHere();
+  const next = document.querySelector("#continue-learning a");   // keep keyboard users near where they were
+  if (next) next.focus({ preventScroll: true });
+});
+
+window.addEventListener("progresschange", renderStartHere);
+window.addEventListener("accountchange", renderStartHere);
+window.addEventListener("pageshow", (event) => { if (event.persisted) renderStartHere(); });   // came back with the Back button
+renderStartHere();
+
 // Redraw when progress changes (a quiz in another tab, or your account's progress arriving after login)
 window.addEventListener("progresschange", renderContinueLearning);
 window.addEventListener("challengechange", renderContinueLearning);   // a new badge adds XP

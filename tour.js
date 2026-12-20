@@ -10,9 +10,9 @@ const TOUR_KEY = "tourState";   // { step } while a tour is running (survives mo
 // closest: optional, highlight the nearest surrounding element matching this instead
 const TOUR_STEPS = [
   // ----- Home -----
-  { page: "index.html", target: null,
-    title: "Welcome to The Trading Room 👋",
-    body: "A safe place to practise investing and learn how money works. Everything here uses <strong>practice money only</strong>: no real money, no real trades, no risk. Let's take a quick walk around." },
+  { page: "index.html", target: null, video: true,
+    title: "Welcome to Start Steady 👋",
+    body: "A safe place to practise investing and learn how money works. Everything here uses <strong>practice money only</strong>: no real money, no real trades, no risk. Watch the 2-minute video, or go straight to a quick walk around." },
   { page: "index.html", target: ".portfolio-card",
     title: "Your practice account",
     body: "You start with US$100,000 of practice cash, and can choose a different amount on the Portfolio page. This card shows what your investments are worth right now." },
@@ -214,10 +214,12 @@ async function showStep(index) {
   const nextLabel = step.finish ? "Finish"
     : (next && next.page !== step.page ? `Next: ${PAGE_NAMES[next.page]} →` : "Next →");
 
+  tourUI.card.classList.toggle("has-video", Boolean(step.video));
   tourUI.card.innerHTML = `
     <p class="tour-count">Step ${index + 1} of ${TOUR_STEPS.length}</p>
     <h2 id="tour-title" class="tour-title">${step.title}</h2>
     <p class="tour-body">${step.body}</p>
+    ${step.video ? `<video class="site-video" controls playsinline preload="none" poster="media/start-steady-overview.jpg" src="media/start-steady-overview.mp4" aria-label="What Start Steady is and how it works, a silent video with captions"></video>` : ""}
     <div class="tour-btns">
       ${index > 0 ? `<button type="button" class="range-btn" data-tour="back">← Back</button>` : ""}
       ${step.finish ? `<a href="lesson.html?id=budgeting" class="range-btn" data-tour="level1">Start Level 1</a>` : ""}
@@ -271,6 +273,7 @@ async function markTourSeen() {
 }
 
 function tourKeys(event) {
+  if (event.target.closest?.("video")) return;   // arrow keys skip through the video, not the tour
   if (event.key === "Escape") endTour();
   else if (event.key === "ArrowRight") document.querySelector('[data-tour="next"]')?.click();
   else if (event.key === "ArrowLeft") document.querySelector('[data-tour="back"]')?.click();
