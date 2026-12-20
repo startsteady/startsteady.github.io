@@ -241,6 +241,7 @@ function redrawShare(message) {
 }
 
 async function share() {
+  if (sending) await sending;   // that run started before sharing was on, so it would skip these answers
   saveCheck({ ...getCheck(), share: true, id: getCheck().id || crypto.randomUUID() });
   redrawShare("Saving…");
   redrawShare(await sendAnswers() ? "Saved." : "We couldn't save them just now. We'll try again next time you open this page.");
