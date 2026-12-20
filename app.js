@@ -140,7 +140,7 @@ pinnedGrid.addEventListener("click", (event) => {
   loadDashboard();
 });
 
-// ===== Combined news for all pinned stocks (last 3 days) =====
+// ===== Combined news for all pinned stocks (last 3 days). Stock-tip headlines are left out (news-filter.js) =====
 async function loadDashboardNews(pins) {
   dashNews.innerHTML = `<p class="quote-message">Loading news…</p>`;
 
@@ -163,7 +163,7 @@ async function loadDashboardNews(pins) {
   lists.flat()
     .sort((a, b) => b.datetime - a.datetime)
     .forEach((n) => {
-      if (n.headline && n.url && !seen.has(n.headline) && articles.length < 10) {
+      if (n.headline && n.url && !isTipHeadline(n.headline) && !seen.has(n.headline) && articles.length < 10) {
         seen.add(n.headline);
         articles.push(n);
       }

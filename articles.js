@@ -1,22 +1,13 @@
 // ===== Articles page: recent articles about companies, with a filter =====
 // The filter shows your pinned stocks, what you own in your practice portfolio, and any company you add here.
 // If you have none yet, it starts with a few well-known names. Articles come from Finnhub through our price server.
+// Stock-tip headlines are left out (news-filter.js).
 
 const ARTICLES_API = "https://trading-room-api.aayush-iyer.workers.dev";
 const ADDED_KEY = "articleCompanies";   // companies added on this page: [{ symbol, name }]
 const MAX_ADDED = 8;
 const PAGE_SIZE = 12;
 const ARTICLE_DAYS = 14;
-// This site teaches how to judge investments, never what to buy. So we leave out headlines that tell people
-// to buy or sell, rank stocks, or call a price cheap. It's a simple word check, so the odd one can still slip through.
-const TIP_HEADLINE = new RegExp([
-  "\\b(stocks?|shares?|etfs?|funds?|dividends?)\\b.*\\b(to|should|worth) (buy|buying|sell|selling|own|hold)\\b",
-  "\\b(should (you|i|investors)|time to|reasons? to|better|best|top|strong|screaming) (buy|sell|hold|own|avoid|pick)s?\\b",
-  "\\b(buy|sell|hold)( or (buy|sell|hold))+\\b", "\\bbuy(ing)? the dip\\b", "\\bbuy now\\b", "\\bbuy rating\\b",
-  "\\bbest\\b.*\\b(stocks?|etfs?|funds?|investments?)\\b", "\\b(stocks?|etfs?)\\b.*\\bbetter\\b", "\\bbetter (stock|etf|investment)\\b",
-  "\\b(under|over)valued\\b", "\\bprice targets?\\b", "\\b(up|down)grade[sd]?\\b", "\\bmillionaire\\b", "\\bbargain\\b", "\\bno-brainer\\b",
-  "\\bnever sell\\b", "^prediction\\b", "\\bthese \\d+ (stocks?|etfs?)\\b", "\\bfair value\\b", "\\binvested in\\b.*\\bworth\\b", "\\bworth more by\\b", "\\bsees (another|\\$)",
-].join("|"), "i");
 const SYMBOL_OK = /^[A-Z][A-Z.\-]{0,9}$/;
 
 // Short names for well-known tickers (everything else shows the name from search, or just the ticker)
@@ -88,7 +79,7 @@ function loadArticles(symbol) {
         return response.json();
       })
       .then((items) => (Array.isArray(items) ? items : [])
-        .filter((n) => n.headline && /^https?:\/\//.test(n.url) && !TIP_HEADLINE.test(n.headline))
+        .filter((n) => n.headline && /^https?:\/\//.test(n.url) && !isTipHeadline(n.headline))
         .map((n) => ({ ...n, symbol })));
     newsCache[symbol].catch(() => { delete newsCache[symbol]; });   // failed: try again next time
   }

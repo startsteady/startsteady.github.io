@@ -607,7 +607,7 @@ function aboutSection(p) {
     </dl>`;
 }
 
-// ===== Latest news (last 7 days) =====
+// ===== Latest news (last 7 days). Stock-tip headlines are left out (news-filter.js) =====
 async function loadNews(symbol) {
   const box = document.querySelector("#news-list");
   const toDate7 = new Date();
@@ -618,7 +618,7 @@ async function loadNews(symbol) {
     const url = `${API}/finnhub/company-news?symbol=${symbol}&from=${day(fromDate7)}&to=${day(toDate7)}`;
     const items = await getJSON(url);
     const top = (Array.isArray(items) ? items : [])
-      .filter((n) => n.headline && n.url)
+      .filter((n) => n.headline && n.url && !isTipHeadline(n.headline))
       .slice(0, 6);
 
     if (top.length === 0) {
