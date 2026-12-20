@@ -640,9 +640,9 @@ async function loadNews(symbol) {
 
       const meta = document.createElement("p");
       meta.className = "news-meta";
-      meta.textContent = `${n.source} · ${timeAgo(n.datetime)}`;
+      meta.textContent = timeAgo(n.datetime);
 
-      link.append(headline, meta);
+      link.append(headline, meta, summaryLine(n), readStoryLine(n.source));
       box.lastElementChild.before(link);   // keeps the "More articles" link at the bottom
     });
   } catch (error) {

@@ -3644,3 +3644,21 @@ canvas {
   font-size: 22px;
   color: var(--gold);
 }
+
+/* News rows: where to read the full story (readStoryLine in news-filter.js) */
+.news-read {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+}
+.news-item:hover .news-read {
+  text-decoration: underline;
+}
+.news-summary {
+  margin: 6px 0 0;
+  max-width: 70ch;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}

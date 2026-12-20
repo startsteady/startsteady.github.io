@@ -128,13 +128,9 @@ function articleRow(n, names) {
     tag.textContent = names[symbol] || symbol;
     meta.append(tag);
   });
-  meta.append(`${n.source || "Unknown source"} · ${articleDate(n.datetime)}`);
-  const newTab = document.createElement("span");
-  newTab.className = "sr-only";
-  newTab.textContent = " (opens in a new tab)";
-  meta.append(newTab);
+  meta.append(articleDate(n.datetime));
 
-  link.append(headline, meta);
+  link.append(headline, meta, summaryLine(n), readStoryLine(n.source));
   return link;
 }
 

@@ -70,7 +70,7 @@ function addSiteFooter() {
   if (document.querySelector(".site-footer")) return;
   const footer = document.createElement("footer");
   footer.className = "site-footer";
-  footer.innerHTML = `<p>Practice money only · Not financial advice · <a href="about.html">About</a> · <a href="video.html">Video</a> · <a href="help.html">Get help</a> · <a href="legal.html">Privacy &amp; terms</a> · <a href="accessibility.html">Accessibility</a></p>`;
+  footer.innerHTML = `<p>Practice money only · Not financial advice · <a href="about.html">About</a> · <a href="video.html">Video</a> · <a href="articles.html">Articles</a> · <a href="help.html">Get help</a> · <a href="legal.html">Privacy &amp; terms</a> · <a href="accessibility.html">Accessibility</a></p>`;
   document.body.appendChild(footer);
 }
 

@@ -191,9 +191,9 @@ async function loadDashboardNews(pins) {
     const tag = document.createElement("span");
     tag.className = "news-tag";
     tag.textContent = n.symbol;
-    meta.append(tag, `${n.source} · ${timeAgo(n.datetime)}`);
+    meta.append(tag, timeAgo(n.datetime));
 
-    link.append(headline, meta);
+    link.append(headline, meta, readStoryLine(n.source));
     dashNews.append(link);
   });
 }
