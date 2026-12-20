@@ -194,6 +194,7 @@ window.addEventListener("authchange", (event) => {
     localStorage.removeItem(SYNC_KEYS.badges);
     localStorage.removeItem("scamGameDone");    // "Start here" ticks on Home
     localStorage.removeItem("startHereHidden");
+    localStorage.removeItem("learningCheck");   // before-and-after check: the next person here starts their own
     localStorage.removeItem("articleCompanies");
     localStorage.removeItem("investorLevel");   // challenge-watcher.js's record of your level
     localStorage.removeItem(PENDING_KEY);

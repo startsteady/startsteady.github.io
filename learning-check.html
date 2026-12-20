@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Before-and-after check · Start Steady</title>
+    <meta name="description" content="See how much you learn: 5 quick questions on investing and scams before a few short levels, then 5 different ones after. Free, no account needed.">
+
+    <!-- Fonts: Cormorant Garamond (headings), Fraunces (numbers), Lato (text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Fraunces:opsz,wght@9..144,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="lessons.js" defer></script>
+    <script src="learning-check.js" defer></script>
+  </head>
+  <body>
+
+    <!-- ===== Top navigation bar ===== -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">Start Steady</a>
+        <nav class="nav" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="markets.html" class="nav-link">Markets</a>
+          <a href="portfolio.html" class="nav-link">Portfolio</a>
+          <a href="learn.html" class="nav-link active">Learn</a>
+          <a href="challenges.html" class="nav-link">Challenges</a>
+          <button type="button" class="theme-toggle" aria-label="Switch theme">☀</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="markets-head">
+        <p class="label">Learn</p>
+        <h1 class="greeting">Before-and-after check</h1>
+        <p class="markets-intro">See how much you learn: 5 questions now, a few short levels, then 5 different questions. Each check takes about 3 minutes. Every fund and situation in it is made up.</p>
+      </div>
+
+      <!-- Screens are drawn by learning-check.js -->
+      <section class="card lesson-card" id="check-root" aria-label="Before-and-after check"></section>
+    </main>
+
+  </body>
+</html>

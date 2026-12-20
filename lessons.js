@@ -237,9 +237,44 @@ const PREVIEW_ALL = (() => {
   }
 })();
 
+// ===== Before-and-after check (learning-check.html) =====
+// The five levels it covers, in the order of its questions. Doing the first check opens all five.
+const CHECK_LEVELS = ["diversification", "risk-volatility", "compounding", "fees", "spotting-scams"];
+const CHECK_NEEDED = 3;   // new levels to pass before the second check
+const CHECK_KEY = "learningCheck";
+
+function getCheck() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CHECK_KEY));
+    return saved && typeof saved === "object" ? saved : {};
+  } catch (error) {
+    return {};
+  }
+}
+
+function saveCheck(check) {
+  localStorage.setItem(CHECK_KEY, JSON.stringify(check));
+}
+
+// How many of the five levels they've passed since the first check
+function newLevels() {
+  const { before } = getCheck();
+  return before ? CHECK_LEVELS.filter((id, i) => !before.levels[i] && starsEarned(id) > 0).length : 0;
+}
+
+// "start", "too-late" (passed too many of the levels already), "learning", "ready" or "done"
+function checkState() {
+  const { before, after } = getCheck();
+  if (after) return "done";
+  if (before) return newLevels() >= CHECK_NEEDED ? "ready" : "learning";
+  const passed = CHECK_LEVELS.filter((id) => starsEarned(id) > 0).length;
+  return CHECK_LEVELS.length - passed < CHECK_NEEDED ? "too-late" : "start";
+}
+
 // A level is open if it's the first in its world, or the level before it (same world) has at least 1 star
 function isUnlocked(lesson) {
   if (PREVIEW_ALL) return true;
+  if (CHECK_LEVELS.includes(lesson.id) && getCheck().before) return true;
   const inWorld = LESSONS.filter((l) => l.world === lesson.world);
   const index = inWorld.findIndex((l) => l.id === lesson.id);
   return index === 0 || starsEarned(inWorld[index - 1].id) > 0;

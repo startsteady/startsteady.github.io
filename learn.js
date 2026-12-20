@@ -7,7 +7,24 @@ function starText(count) {
   return "★".repeat(count) + "☆".repeat(3 - count);
 }
 
+// The before-and-after check's card, above the levels
+function renderCheckCard() {
+  const card = document.querySelector("#check-card");
+  const left = CHECK_NEEDED - newLevels();
+  const text = {
+    start: ["New here? See how much you learn", "Answer 5 quick questions now and 5 more after a few levels. Then compare.", "Take the first check"],
+    learning: ["Your before-and-after check", `Pass ${left} more of its levels to unlock the second check.`, "See the levels"],
+    ready: ["Your second check is ready", "Five new questions, then see your before and after.", "Take the second check"],
+    done: ["Your before and after", "Look back at your two scores and the answers.", "See my result"],
+  }[checkState()];
+  card.hidden = !text;
+  if (text) card.innerHTML = `
+    <div><h2 class="cl-title">${text[0]}</h2><p>${text[1]}</p></div>
+    <a class="btn-gold" href="learning-check.html">${text[2]} →</a>`;
+}
+
 function renderLearn() {
+  renderCheckCard();
   // --- Totals ---
   const totalStars = LESSONS.reduce((sum, lesson) => sum + starsEarned(lesson.id), 0);
   const passed = LESSONS.filter((lesson) => starsEarned(lesson.id) > 0).length;
@@ -71,7 +88,7 @@ function renderLearn() {
 // Redraw when progress changes (here, in another tab, or after loading from your account)
 window.addEventListener("progresschange", renderLearn);
 window.addEventListener("storage", (event) => {
-  if (event.key === PROGRESS_KEY) renderLearn();
+  if (event.key === PROGRESS_KEY || event.key === CHECK_KEY) renderLearn();
 });
 
 renderLearn();

@@ -3662,3 +3662,75 @@ canvas {
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+
+/* ===== Before-and-after check (learning-check.html, and its card on Learn) ===== */
+.check-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  max-width: none;
+  margin: 0 0 24px;
+  border-color: var(--gold);
+}
+.check-card[hidden] {
+  display: none;
+}
+.check-card p {
+  margin: 0;
+  color: var(--text-muted);
+}
+.check-unsure {
+  background: transparent;
+  border-color: var(--border);
+}
+.check-levels,
+.check-topics {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+.check-levels li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.check-levels .card-link {
+  margin-top: 0;
+}
+.check-levels .section-note {
+  flex-shrink: 0;
+}
+.check-topics li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.check-topic-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+}
+.check-topics details {
+  margin-top: 8px;
+}
+.check-topics summary {
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.check-topics details p {
+  line-height: 1.6;
+}
+#share-box {
+  margin-top: 28px;
+}
+#share-status:empty {
+  display: none;
+}
+#share-status {
+  margin: 10px 0 0;
+}
