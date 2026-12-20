@@ -3735,7 +3735,13 @@ canvas {
   margin: 10px 0 0;
 }
 
-/* Portfolio: link from the top of the page to the starting-money section */
-.start-jump { margin-top: 8px; color: var(--text-muted); }
-.start-jump a { color: var(--text); text-decoration: underline; }
+/* Portfolio: four summary cards; the last one links down to the starting-money section */
+.start-jump { display: inline-block; padding: 4px 0; color: var(--text); text-decoration: underline; }
+@media (min-width: 641px) {
+  .summary-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .summary-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .summary-four .summary-number { font-size: 24px; }
+}
 #starting-money { scroll-margin-top: 90px; }

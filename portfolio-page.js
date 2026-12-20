@@ -111,7 +111,7 @@ function renderPortfolio(account, prices) {
   returnEl.textContent += ` since you started with ${displayMoney(started)}`;
   document.querySelector("#value-start").textContent = `Dashed line = your ${startingCashText(account)} start`;
   document.querySelector("#start-now").textContent = startingCashText(account);
-  document.querySelector("#start-top").textContent = startingCashText(account);
+  document.querySelector("#sum-start").textContent = displayMoney(started);
 
   document.querySelector("#sum-holdings").textContent = displayMoney(holdingsValue);
   const holdingsPl = document.querySelector("#sum-holdings-pl");

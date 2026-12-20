@@ -47,7 +47,6 @@
         <p class="label">Practice</p>
         <h1 class="greeting">Portfolio</h1>
         <p class="markets-intro">Your practice holdings, valued at the latest prices. Everything here uses practice money, never real money.</p>
-        <p class="start-jump">You started with <span id="start-top">US$100,000</span>. <a href="#starting-money">Change your starting money</a></p>
       </div>
       <!-- Currency picker -->
       <div class="currency-row">
@@ -57,7 +56,7 @@
       <p id="currency-note" class="currency-note"></p>
 
       <!-- Summary (filled in by portfolio-page.js) -->
-      <div class="summary-grid">
+      <div class="summary-grid summary-four">
         <div class="card summary-card">
           <p class="label">Total value</p>
           <p id="sum-total" class="summary-number">—</p>
@@ -72,6 +71,11 @@
           <p class="label">Cash</p>
           <p id="sum-cash" class="summary-number">—</p>
           <p class="summary-sub">Ready to invest</p>
+        </div>
+        <div class="card summary-card">
+          <p class="label">Starting money</p>
+          <p id="sum-start" class="summary-number">—</p>
+          <p class="summary-sub"><a href="#starting-money" class="start-jump">Change amount</a></p>
         </div>
       </div>
 
