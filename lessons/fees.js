@@ -1,6 +1,7 @@
 // ===== Level 25 · Building a portfolio: Fees and costs =====
 // Facts checked against MAS MoneySense (Unit trusts: guide to pricing and fees; Guide to shares: how to invest).
 // Fee example calculated in code (monthly contributions, 7% before fees).
+// 20 Dec 2026: key points and a practice question added after the first tester round (its numbers calculated in code too).
 
 registerLesson({
   id: "fees",
@@ -30,7 +31,8 @@ registerLesson({
           <li><strong>Sales charge:</strong> a one-off fee when you buy some unit trusts, which can be up to a few percent</li>
           <li><strong>Management fee:</strong> charged <strong>every year</strong>. MoneySense notes actively managed funds often charge 1–2% a year, while passive (index) funds generally charge below 1%.</li>
           <li><strong>Platform or advice fees</strong> may be added on top</li>
-        </ul>`
+        </ul>`,
+      key: "Passive (index) funds generally charge <strong>below 1%</strong> a year. Many active funds charge <strong>1–2%</strong>. You pay it every year, in good years and bad."
     },
     {
       title: "1.6% a year doesn't sound like much…",
@@ -40,7 +42,14 @@ registerLesson({
           <li>Total fees of <strong>0.2%</strong> a year → about <strong>$351,900</strong></li>
           <li>Total fees of <strong>1.8%</strong> a year → about <strong>$259,100</strong></li>
         </ul>
-        <p>Same money in, same investments. The higher fee costs you about <strong>$92,800</strong>, because every dollar taken in fees also loses all its future compounding.</p>`
+        <p>Same money in, same investments. The higher fee costs you about <strong>$92,800</strong>, because every dollar taken in fees also loses all its future compounding.</p>`,
+      key: "A fee that looks small is taken every year, so over decades it becomes a big one.",
+      check: {
+        q: "Two made-up funds both earn 6% a year before fees. Fund X charges 0.5% a year and Fund Y charges 1.5%. You put $10,000 in each for 20 years. Roughly how much more do you have with Fund X?",
+        options: ["About $100", "About $1,000", "About $5,100", "Nothing, they earn the same"],
+        answer: 2,
+        explain: "Fund X grows at 5.5% a year after fees, to about $29,200. Fund Y grows at 4.5%, to about $24,100. A 1% difference in fees cost about $5,100, which is half of what you first put in."
+      }
     },
     {
       title: "How to keep costs low",

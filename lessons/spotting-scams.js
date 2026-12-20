@@ -1,6 +1,7 @@
 // ===== Level 13 · Protecting yourself: Spotting scams =====
 // Facts checked against the Singapore Police Force (Annual Scam and Cybercrime Brief 2025; police advisories on
 // government officials impersonation scams, 2024–2026).
+// 20 Dec 2026: key point and practice question added to card 4 after the first tester round.
 // "Go deeper" card (added 6 Dec 2026; cards and quiz untouched for the tester round) checked against ScamShield
 // (I've been scammed, last updated 3 Jun 2026: four steps, Police Hotline 1800-255-0000, repeat-scam warning).
 
@@ -47,7 +48,19 @@ registerLesson({
           <li>ask you to install apps from unofficial app stores</li>
           <li>transfer your call to the police or another government official</li>
         </ul>
-        <p>If someone claiming to be an official does any of these, it's a scam. Hang up.</p>`
+        <p>If someone claiming to be an official does any of these, it's a scam. Hang up.</p>`,
+      key: "The police will <strong>never</strong> ask you to move your money, not even to \"keep it safe\". Hang up, then call <strong>1799</strong> to check.",
+      check: {
+        q: "A \"police officer\" video-calls you in uniform. He knows your full name and shows you a case file. He says your savings are safe only if you move them to a police account today. What do you do?",
+        options: [
+          "Move the money, because he's in uniform and knows your name",
+          "Move half of it, to be careful",
+          "Hang up and call 1799 to check",
+          "Stay on the call and ask for his badge number"
+        ],
+        answer: 2,
+        explain: "Names, uniforms and documents can all be faked. What gives it away is the request: real officers never ask you to transfer money. Hang up, and call the number yourself so you know who you're talking to."
+      }
     },
     {
       title: "Add, Check, Tell",

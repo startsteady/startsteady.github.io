@@ -1,6 +1,7 @@
 // ===== Level 21 · Building a portfolio: Risk and volatility =====
 // Facts checked against MAS MoneySense (Managing investment risk) and Reuters reporting on S&P 500 bear markets
 // (2020: −34%; 2007–09: −57%). Recovery maths calculated in code.
+// 20 Dec 2026: worked example, key point and practice question added after the first tester round.
 
 registerLesson({
   id: "risk-volatility",
@@ -35,7 +36,20 @@ registerLesson({
           <li>Fall 34% → you need about a <strong>52%</strong> gain to get back to where you started</li>
           <li>Fall 50% → you need a <strong>100%</strong> gain to break even</li>
         </ul>
-        <p>That's why avoiding huge losses, through diversification and not betting everything on one idea, matters so much.</p>`
+        <p>Why isn't it 50%? Because you're growing from a smaller amount. Say you start with <strong>$1,000</strong>:</p>
+        <ul>
+          <li>It falls 50%, so you have <strong>$500</strong></li>
+          <li>It then gains 50%. Half of $500 is only $250, so you have <strong>$750</strong></li>
+          <li>To get from $500 back to $1,000, your money has to <strong>double</strong>. That's a 100% gain</li>
+        </ul>
+        <p>That's why avoiding huge losses, through diversification and not betting everything on one idea, matters so much.</p>`,
+      key: "The gain you need is always bigger than the fall, and it grows quickly as falls get deeper.",
+      check: {
+        q: "Your $200 falls 20%, to $160. What gain do you need to get back to $200?",
+        options: ["20%", "25%", "40%", "16%"],
+        answer: 1,
+        explain: "You need $40 more, and you're starting from $160. $40 ÷ $160 = 25%. A 20% gain would only get you to $192."
+      }
     },
     {
       title: "Time is your biggest risk tool",

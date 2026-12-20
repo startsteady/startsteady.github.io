@@ -3415,3 +3415,232 @@ canvas {
     flex: 1 1 100%;
   }
 }
+
+/* ===== Home: "Start here" card for new visitors (home-learn.js) ===== */
+.start-here {
+  max-width: none;
+  margin: 0 0 24px;
+  border-color: var(--gold);
+}
+.start-here[hidden] {
+  display: none;
+}
+.sh-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.sh-video {
+  flex: 0 0 auto;
+}
+.sh-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.sh-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
+  background: var(--surface-raised);
+  border-radius: var(--radius-control);
+}
+.sh-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-number);
+}
+.is-done .sh-mark {
+  border-color: var(--gain);
+  color: var(--gain);
+}
+.sh-title {
+  margin: 12px 0 4px;
+  font-size: 17px;
+}
+.sh-time {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.sh-text {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+.sh-btn {
+  margin-top: auto;
+  text-decoration: none;
+}
+.start-here .range-btn.sh-btn,
+.start-here .range-btn.sh-video {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+.sh-done {
+  margin: auto 0 0;
+  font-weight: 700;
+  color: var(--gain);
+}
+.sh-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.sh-hide {
+  padding: 4px 0;
+  background: none;
+  border: none;
+  font: inherit;
+  color: var(--text-muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .sh-head {
+    flex-direction: column;
+    margin-bottom: 16px;
+  }
+  .sh-head .cl-summary {
+    margin-bottom: 0;
+  }
+  .sh-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Lessons: key point and quick practice question (lesson-player.js) ===== */
+.lesson-key {
+  margin: 20px 0 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  background: var(--surface-raised);
+  line-height: 1.6;
+}
+.lesson-key strong {
+  color: var(--gold);
+}
+.lesson-check {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.check-question {
+  margin: 6px 0 14px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.check-feedback p {
+  margin: 14px 0 0;
+  line-height: 1.6;
+}
+
+/* ===== Overview video (video.html, the welcome tour and the Account page) ===== */
+.site-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-control);
+  background: #1E0F1C;
+}
+.video-page {
+  max-width: 860px;
+}
+.video-page .video-note {
+  margin: 12px 0 32px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.video-page ol {
+  margin: 0;
+  padding-left: 22px;
+}
+.video-page ol li {
+  margin: 0 0 10px;
+  line-height: 1.6;
+}
+.video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 0;
+}
+.video-actions a {
+  text-decoration: none;
+}
+.tour-card.has-video {
+  width: min(600px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+.tour-card .site-video {
+  margin: 0 0 16px;
+}
+
+/* ===== Articles page (articles.js) ===== */
+.article-hint {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+.article-hint:empty {
+  display: none;
+}
+.article-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 32px;
+}
+.article-tips {
+  max-width: none;
+  margin-bottom: 40px;
+}
+.article-tips ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+.article-tips li {
+  margin: 0 0 8px;
+  line-height: 1.6;
+}
+.article-tips p {
+  line-height: 1.6;
+}
+.see-all .card-link + .card-link {
+  margin-left: 20px;
+}
+@media (max-width: 640px) {
+  .see-all .card-link + .card-link {
+    display: block;
+    margin: 12px 0 0;
+  }
+}
+
+/* ===== Login page tagline ===== */
+.auth-tagline {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--gold);
+}

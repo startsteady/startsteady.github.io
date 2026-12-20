@@ -118,10 +118,44 @@ function showCard() {
     </div>
     <h1 class="greeting lesson-title">${card.title}</h1>
     <div class="lesson-body">${card.body}</div>
+    ${card.key ? `<p class="lesson-key"><strong>Remember:</strong> ${card.key}</p>` : ""}
+    ${checkHTML(card)}
     <div class="lesson-nav">
       ${cardIndex > 0 ? `<button type="button" class="range-btn" data-action="prev">${ui.back}</button>` : "<span></span>"}
       <button type="button" class="btn-gold" data-action="next">${cardIndex === total - 1 ? ui.startQuiz : ui.next}</button>
     </div>`);
+}
+
+// Optional quick practice question on a card: card.check = { q, options, answer, explain }.
+// It's only practice: never scored, and you can press Next without answering.
+let practice = null;
+
+function checkHTML(card) {
+  practice = card.check ? shuffledQuestion(card.check) : null;
+  if (!practice) return "";
+  return `<section class="lesson-check" aria-labelledby="check-q">
+      <p class="label">Quick practice · not scored</p>
+      <h2 id="check-q" class="check-question">${practice.q}</h2>
+      <div class="quiz-options">
+        ${practice.options.map((o, i) => `<button type="button" class="quiz-option" data-check="${i}">${o.text}</button>`).join("")}
+      </div>
+      <div id="check-feedback" class="check-feedback" role="status"></div>
+    </section>`;
+}
+
+function answerCheck(optionIndex) {
+  const buttons = lessonRoot.querySelectorAll("[data-check]");
+  if (!practice || !buttons.length || buttons[0].disabled) return;   // already answered
+  const right = practice.options[optionIndex].correct;
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if (practice.options[i].correct) btn.classList.add("correct");
+    else if (i === optionIndex) btn.classList.add("wrong");
+  });
+  lessonRoot.querySelector("#check-feedback").innerHTML = `
+    <p class="quiz-verdict ${right ? "up" : "down"}">${right ? ui.correct : ui.wrong}</p>
+    <p>${practice.explain}</p>`;
+  lessonRoot.querySelector('[data-action="next"]').focus({ preventScroll: true });   // the button they pressed is now disabled
 }
 
 // ===== Quiz =====
@@ -243,6 +277,8 @@ function showDeeper() {
 lessonRoot.addEventListener("click", (event) => {
   const option = event.target.closest("[data-option]");
   if (option) return answer(Number(option.dataset.option));
+  const check = event.target.closest("[data-check]");
+  if (check) return answerCheck(Number(check.dataset.check));
 
   const action = event.target.closest("[data-action]");
   if (!action) return;
@@ -267,7 +303,7 @@ function registerLesson(data) {
   if (!data || data.id !== lessonId) return;
   if ((data.lang || null) !== draftLang) return;   // English page only takes English; a draft page only its draft
   content = data;
-  document.title = `${levelTitle()} · The Trading Room`;
+  document.title = `${levelTitle()} · Start Steady`;
   if (draftLang) {
     document.documentElement.lang = ui.htmlLang;
     const robots = document.createElement("meta");   // keep unreviewed drafts out of search engines
