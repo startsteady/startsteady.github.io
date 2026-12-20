@@ -219,7 +219,7 @@ async function showStep(index) {
     <p class="tour-count">Step ${index + 1} of ${TOUR_STEPS.length}</p>
     <h2 id="tour-title" class="tour-title">${step.title}</h2>
     <p class="tour-body">${step.body}</p>
-    ${step.video ? `<video class="site-video" controls playsinline preload="none" poster="media/start-steady-overview.jpg" src="media/start-steady-overview.mp4" aria-label="What Start Steady is and how it works, a silent video with captions"></video>` : ""}
+    ${step.video ? `<video class="site-video" controls playsinline preload="none" poster="media/start-steady-overview.jpg" src="media/start-steady-overview.mp4" aria-label="What Start Steady is and how it works, a narrated video"><track kind="captions" src="media/start-steady-overview.vtt" srclang="en" label="English"></video>` : ""}
     <div class="tour-btns">
       ${index > 0 ? `<button type="button" class="range-btn" data-tour="back">← Back</button>` : ""}
       ${step.finish ? `<a href="lesson.html?id=budgeting" class="range-btn" data-tour="level1">Start Level 1</a>` : ""}
