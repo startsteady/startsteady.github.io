@@ -123,9 +123,8 @@ function addSkipLink() {
 }
 
 // 8. Reduced motion: if the device asks for less motion, charts appear without animating.
-//    Runs as soon as the page is read, before the page scripts draw their charts.
-document.addEventListener("readystatechange", () => {
-  if (document.readyState !== "interactive") return;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce && window.Chart) window.Chart.defaults.animation = false;
-});
+//    Runs the moment the Chart.js script has loaded, before the page scripts draw their charts.
+document.addEventListener("load", (event) => {
+  if (event.target.tagName !== "SCRIPT" || !window.Chart) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.Chart.defaults.animation = false;
+}, true);

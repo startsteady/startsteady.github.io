@@ -3752,3 +3752,17 @@ canvas {
 .auth-link-note[hidden],
 .link-btn[hidden] { display: none; }
 .auth-link-note .auth-message { margin: 0; }
+
+/* Home: the sections under the search box appear together once the cards are filled in, so the page does not jump */
+#continue-learning:empty,
+#continue-learning:empty ~ section {
+  visibility: hidden;
+}
+
+/* Phones: hide the top links from the first moment (theme.js sets data-theme before the page is drawn),
+   so the header does not shrink when the tab bar arrives */
+@media (max-width: 640px) {
+  html[data-theme] .nav > .nav-link {
+    display: none;
+  }
+}
