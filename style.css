@@ -3745,3 +3745,10 @@ canvas {
   .summary-four .summary-number { font-size: 24px; }
 }
 #starting-money { scroll-margin-top: 90px; }
+
+/* Email links: checking, or expired (auth-link.js) */
+.auth-link-btn { display: block; width: fit-content; margin: 16px auto 0; text-decoration: none; }
+.auth-link-note { max-width: none; margin: 0 0 24px; }
+.auth-link-note[hidden],
+.link-btn[hidden] { display: none; }
+.auth-link-note .auth-message { margin: 0; }

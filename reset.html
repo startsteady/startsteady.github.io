@@ -12,7 +12,8 @@
 
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="auth-link.js" defer></script>
     <script src="supabase-client.js" defer></script>
   </head>
   <body>
@@ -52,6 +53,7 @@
         </form>
 
         <p id="reset-message" class="auth-message" role="status">Checking your reset link…</p>
+        <div id="reset-problem" role="alert" hidden></div>
       </div>
     </main>
 
@@ -68,25 +70,35 @@
           message.className = `auth-message ${type || ""}`;
         }
 
-        // An expired or already-used link comes back with an error in the address
-        const params = new URLSearchParams(window.location.hash.slice(1));
-        if (params.get("error")) {
-          show("This reset link has expired or was already used. Go to Log in and click \"Forgot your password?\" again.", "error");
-          return;
+        // Replace the loading message with what went wrong and a "Send a new link" button (auth-link.js)
+        const problem = document.querySelector("#reset-problem");
+        function showProblem(text) {
+          message.hidden = true;
+          showLinkProblem(problem, text);
         }
+
+        // An expired or already-used link comes back with an error in the address
+        if (AUTH_LINK.failed) return showProblem(AUTH_LINK_EXPIRED);
+        if (!window.supabase) return show(AUTH_LINK_SLOW, "error");   // the accounts library didn't load
+
+        // Still checking after 10 seconds: say so, but keep waiting
+        const slow = setTimeout(() => show(AUTH_LINK_SLOW), 10000);
 
         // Show the form once Supabase has read the link
         sb.auth.onAuthStateChange((event, session) => {
           if (event === "PASSWORD_RECOVERY" || session) {
+            clearTimeout(slow);
+            if (submit.dataset.ready) return;
+            submit.dataset.ready = "yes";
             form.hidden = false;
+            problem.hidden = true;
+            message.hidden = false;
             show("");
+          } else if (event === "INITIAL_SESSION") {
+            clearTimeout(slow);
+            showProblem(AUTH_LINK.checking ? AUTH_LINK_EXPIRED : "This page only works from the link in your password reset email.");
           }
         });
-
-        // If nothing arrives after a few seconds, the link probably wasn't valid
-        setTimeout(() => {
-          if (form.hidden) show("This page only works from the link in your password reset email.", "error");
-        }, 5000);
 
         form.addEventListener("submit", async (event) => {
           event.preventDefault();

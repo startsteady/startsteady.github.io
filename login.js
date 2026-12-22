@@ -5,6 +5,7 @@
 const authForm = document.querySelector("#auth-form");
 const authTabs = document.querySelector("#auth-tabs");
 const nameRow = document.querySelector("#name-row");
+const passwordRow = document.querySelector("#password-row");
 const nameInput = document.querySelector("#auth-name");
 const emailInput = document.querySelector("#auth-email");
 const passwordInput = document.querySelector("#auth-password");
@@ -12,14 +13,14 @@ const submitBtn = document.querySelector("#auth-submit");
 const forgotBtn = document.querySelector("#forgot-btn");
 const authMessage = document.querySelector("#auth-message");
 
-let mode = "login";   // "login" or "signup"
+let mode = "login";   // "login", "signup" or "forgot" (login.html#forgot)
 
 function showMessage(text, type) {
   authMessage.textContent = text;
   authMessage.className = `auth-message ${type || ""}`;
 }
 
-// Switch between the Log in and Sign up versions of the form
+// Switch between the Log in, Sign up and Forgot password versions of the form
 function setMode(newMode) {
   mode = newMode;
   authTabs.querySelectorAll(".range-btn").forEach((btn) => {
@@ -27,10 +28,11 @@ function setMode(newMode) {
     btn.setAttribute("aria-pressed", btn.dataset.mode === mode);
   });
   nameRow.hidden = mode !== "signup";
-  forgotBtn.hidden = mode === "signup";
-  submitBtn.textContent = mode === "signup" ? "Create account" : "Log in";
+  passwordRow.hidden = mode === "forgot";
+  forgotBtn.hidden = mode !== "login";
+  submitBtn.textContent = { login: "Log in", signup: "Create account", forgot: "Send a new link" }[mode];
   passwordInput.autocomplete = mode === "signup" ? "new-password" : "current-password";
-  showMessage("");
+  showMessage(mode === "forgot" ? "Enter your email and we'll send you a link to choose a new password." : "");
 }
 
 authTabs.addEventListener("click", (event) => {
@@ -51,6 +53,7 @@ function friendlyError(error) {
 
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (mode === "forgot") return sendResetLink();
   const email = emailInput.value.trim();
   const password = passwordInput.value;
 
@@ -95,13 +98,13 @@ authForm.addEventListener("submit", async (event) => {
 });
 
 // Forgot password: Supabase emails a link to reset.html
-forgotBtn.addEventListener("click", async () => {
+async function sendResetLink() {
   const email = emailInput.value.trim();
   if (!email) {
-    showMessage("Type your email above first, then click \"Forgot your password?\" again.", "error");
+    showMessage(mode === "forgot" ? "Please enter your email." : "Type your email above first, then click \"Forgot your password?\" again.", "error");
     return;
   }
-  forgotBtn.disabled = true;
+  forgotBtn.disabled = submitBtn.disabled = true;
   try {
     const { error } = await sb.auth.resetPasswordForEmail(email, {
       redirectTo: new URL("reset.html", window.location.href).href,
@@ -111,11 +114,16 @@ forgotBtn.addEventListener("click", async () => {
   } catch (error) {
     showMessage(friendlyError(error), "error");
   } finally {
-    forgotBtn.disabled = false;
+    forgotBtn.disabled = submitBtn.disabled = false;
   }
-});
+}
 
-// Already logged in? Go straight to the home page
+forgotBtn.addEventListener("click", sendResetLink);
+
+// "Send a new link" on an expired email link opens the Forgot password form
+if (window.location.hash === "#forgot") setMode("forgot");
+
+// Already logged in? Go straight to the home page (unless you came for a new link)
 sb.auth.getSession().then(({ data }) => {
-  if (data.session) window.location.href = "index.html";
+  if (data.session && mode !== "forgot") window.location.href = "index.html";
 });
