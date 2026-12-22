@@ -88,7 +88,7 @@ function checkedHTML(part, checked = lessonInfo.checked) {
     : "";
   const subject = encodeURIComponent(`Mistake in "${lessonInfo.title}"${part ? ` (${part})` : ""}`);
   const body = encodeURIComponent("What's wrong, and where (which card or question)?\n\n\nA source that shows the right information (if you have one):\n");
-  return `<p class="lesson-checked">${date ? `Facts last checked ${date} · ` : ""}<a href="mailto:thetradingroom.sg@gmail.com?subject=${subject}&amp;body=${body}">Report a mistake</a> · <a href="about.html#editorial">How we check lessons</a></p>`;
+  return `<p class="lesson-checked">${date ? `Facts last checked ${date} · ` : ""}<a href="mailto:startsteady.sg@gmail.com?subject=${subject}&amp;body=${body}">Report a mistake</a> · <a href="about.html#editorial">How we check lessons</a></p>`;
 }
 
 // Mix up the answer order each time, so replays test understanding, not memory of positions
