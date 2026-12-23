@@ -78,6 +78,7 @@ authForm.addEventListener("submit", async (event) => {
         },
       });
       if (error) throw error;
+      await offerToSavePassword(email, password);
 
       if (data.session) {
         window.location.href = "index.html";   // signed in straight away
@@ -88,6 +89,7 @@ authForm.addEventListener("submit", async (event) => {
     } else {
       const { error } = await sb.auth.signInWithPassword({ email, password });
       if (error) throw error;
+      await offerToSavePassword(email, password);
       window.location.href = "index.html";
     }
   } catch (error) {

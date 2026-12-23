@@ -14,6 +14,7 @@
     <script src="theme.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-client.js" defer></script>
+    <script src="save-password.js" defer></script>
     <script src="login.js" defer></script>
   </head>
   <body>
@@ -46,19 +47,19 @@
           <button type="button" class="range-btn" data-mode="signup" aria-pressed="false">Sign up</button>
         </div>
 
-        <form id="auth-form" class="auth-form" novalidate>
+        <form id="auth-form" class="auth-form" method="post" novalidate>
           <div id="name-row" class="auth-field" hidden>
             <label for="auth-name">Your first name</label>
-            <input id="auth-name" class="trade-input" type="text" maxlength="40" autocomplete="given-name">
+            <input id="auth-name" name="name" class="trade-input" type="text" maxlength="40" autocomplete="given-name">
           </div>
           <div class="auth-field">
             <label for="auth-email">Email</label>
-            <input id="auth-email" class="trade-input" type="email" autocomplete="email" required>
+            <input id="auth-email" name="email" class="trade-input" type="email" autocomplete="username" required>
           </div>
           <div id="password-row" class="auth-field">
             <label for="auth-password">Password</label>
-            <input id="auth-password" class="trade-input" type="password" minlength="8" autocomplete="current-password" required>
-            <p class="auth-hint">At least 8 characters.</p>
+            <input id="auth-password" name="password" class="trade-input" type="password" minlength="8" autocomplete="current-password" required>
+            <p class="auth-hint">At least 8 characters. Your browser can remember it for you: choose Save when it asks. On a shared computer, choose No.</p>
           </div>
 
           <button type="submit" id="auth-submit" class="btn-gold trade-btn">Log in</button>

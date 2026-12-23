@@ -15,6 +15,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="auth-link.js" defer></script>
     <script src="supabase-client.js" defer></script>
+    <script src="save-password.js" defer></script>
   </head>
   <body>
 
@@ -39,15 +40,17 @@
         <p class="label">Account</p>
         <h1 class="greeting">New password</h1>
 
-        <form id="reset-form" class="auth-form" novalidate hidden>
+        <form id="reset-form" class="auth-form" method="post" novalidate hidden>
+          <!-- Tells the browser which saved login to update -->
+          <input type="email" name="email" class="saved-login-email" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
           <div class="auth-field">
             <label for="new-password">New password</label>
-            <input id="new-password" class="trade-input" type="password" minlength="8" autocomplete="new-password" required>
+            <input id="new-password" name="new-password" class="trade-input" type="password" minlength="8" autocomplete="new-password" required>
             <p class="auth-hint">At least 8 characters.</p>
           </div>
           <div class="auth-field">
             <label for="new-password-2">Type it again</label>
-            <input id="new-password-2" class="trade-input" type="password" minlength="8" autocomplete="new-password" required>
+            <input id="new-password-2" name="new-password-2" class="trade-input" type="password" minlength="8" autocomplete="new-password" required>
           </div>
           <button type="submit" id="reset-submit" class="btn-gold trade-btn">Save new password</button>
         </form>
@@ -90,6 +93,7 @@
             clearTimeout(slow);
             if (submit.dataset.ready) return;
             submit.dataset.ready = "yes";
+            if (session) form.querySelector(".saved-login-email").value = session.user.email;
             form.hidden = false;
             problem.hidden = true;
             message.hidden = false;
@@ -111,6 +115,7 @@
           const { error } = await sb.auth.updateUser({ password: p1 });
           submit.disabled = false;
           if (error) return show(error.message || "Couldn't save your new password. Please try again.", "error");
+          await offerToSavePassword(form.querySelector(".saved-login-email").value, p1);
 
           form.hidden = true;
           show("Your password has been changed. Taking you to the home page…", "ok");

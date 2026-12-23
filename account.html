@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Fraunces:opsz,wght@9..144,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
-    <script src="theme.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-client.js" defer></script><script src="auth.js" defer></script><script src="sync.js" defer></script>
+    <script src="theme.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-client.js" defer></script><script src="auth.js" defer></script><script src="sync.js" defer></script><script src="save-password.js" defer></script>
     <script src="lessons.js" defer></script>
     <script src="challenges.js" defer></script>
     <script src="account-badges.js" defer></script>
@@ -69,6 +69,13 @@
             <a href="classes.html" class="card-link">Go to Classes →</a>
           </div>
 
+          <!-- Home page layout (settings.html) -->
+          <div class="settings-block">
+            <p><strong>Your Home page</strong><br>
+            <span class="auth-hint">Choose what shows on Home, and in what order.</span></p>
+            <a href="settings.html" class="card-link">Arrange your Home page →</a>
+          </div>
+
           <!-- Replay the welcome tour (tour.js) -->
           <div class="settings-block">
             <button type="button" class="range-btn" data-tour="replay">▶ Take the tour again</button>
@@ -85,10 +92,12 @@
           </form>
 
           <!-- Password -->
-          <form id="password-form" class="auth-form settings-block" novalidate>
+          <form id="password-form" class="auth-form settings-block" method="post" novalidate>
+            <!-- Tells the browser which saved login to update -->
+            <input type="email" name="email" class="saved-login-email" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
             <div class="auth-field">
               <label for="password-input">New password</label>
-              <input id="password-input" class="trade-input" type="password" minlength="8" autocomplete="new-password" required>
+              <input id="password-input" name="new-password" class="trade-input" type="password" minlength="8" autocomplete="new-password" required>
               <p class="auth-hint">At least 8 characters.</p>
             </div>
             <button type="submit" class="btn-gold trade-btn">Change password</button>
@@ -129,6 +138,7 @@
           document.querySelector("#account-settings").hidden = !user;
           if (user) {
             document.querySelector("#account-email").textContent = user.email;
+            document.querySelector(".saved-login-email").value = user.email;
             if (document.activeElement !== nameInput) nameInput.value = displayNameOf(user);
           }
         }
@@ -155,6 +165,7 @@
           if (input.value.length < 8) return show("Please choose a password with at least 8 characters.", "error");
           const { error } = await sb.auth.updateUser({ password: input.value });
           if (error) return show(error.message, "error");
+          await offerToSavePassword(document.querySelector(".saved-login-email").value, input.value);
           input.value = "";
           show("Password changed.", "ok");
         });

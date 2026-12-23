@@ -3754,8 +3754,7 @@ canvas {
 .auth-link-note .auth-message { margin: 0; }
 
 /* Home: the sections under the search box appear together once the cards are filled in, so the page does not jump */
-#continue-learning:empty,
-#continue-learning:empty ~ section {
+main:has(> #continue-learning:empty) > section:not(#auth-link-note) {
   visibility: hidden;
 }
 
@@ -3765,4 +3764,120 @@ canvas {
   html[data-theme] .nav > .nav-link {
     display: none;
   }
+}
+
+/* ===== Home: arranged your way (home-layout.js) ===== */
+.home-off {
+  display: none !important;
+}
+.home-hero.no-card {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "greet" "search";
+}
+@media (max-width: 760px) {
+  .home-hero.search-first {
+    grid-template-areas: "greet" "search" "card";
+  }
+}
+.home-customise {
+  margin: 0;
+}
+
+/* ===== Settings page: Home layout list ===== */
+.layout-card {
+  max-width: 560px;
+}
+.layout-list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+}
+.layout-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+.layout-row.is-dragging {
+  border-color: var(--gold);
+  background: var(--surface-raised);
+}
+.layout-row.is-off strong {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.layout-grip {
+  flex-shrink: 0;
+  padding: 10px 6px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.is-dragging .layout-grip {
+  cursor: grabbing;
+}
+.layout-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.layout-label input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--gold);
+}
+.layout-moves {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.layout-moves .range-btn {
+  min-width: 40px;
+  min-height: 40px;
+  font-size: 16px;
+}
+.layout-moves .range-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.layout-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 12px;
+}
+.layout-foot .btn-gold {
+  text-decoration: none;
+}
+@media (max-width: 480px) {
+  .layout-row {
+    gap: 8px;
+    padding: 10px 8px;
+  }
+  .layout-moves {
+    flex-direction: column;
+  }
+}
+
+/* Email box only the browser's password saver reads (reset.html, account.html) */
+.saved-login-email {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
