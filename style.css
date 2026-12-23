@@ -3881,3 +3881,12 @@ main:has(> #continue-learning:empty) > section:not(#auth-link-note) {
   opacity: 0;
   pointer-events: none;
 }
+
+/* Titles inside the before-and-after check and games (questions themselves use .lesson-question) */
+.step-title {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}

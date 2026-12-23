@@ -73,26 +73,26 @@ function showHome() {
   const state = checkState();
   if (state === "start") {
     showCheck(`
-      <h2 class="lesson-question" tabindex="-1">First check: what do you know now?</h2>
+      <h2 class="step-title" tabindex="-1">First check: what do you know now?</h2>
       <p>Five questions and one about how confident you feel. It isn't a test, so don't look anything up. If you don't know, pick "I'm not sure". That helps you more than a lucky guess.</p>
       <p>Then do some short levels and come back for five different questions. You'll see both scores at the end.</p>
       <p class="section-note">Your answers stay on this device unless you choose to share them.</p>
       <div class="lesson-nav"><span></span><button type="button" class="btn-gold" data-action="begin">Start →</button></div>`);
   } else if (state === "too-late") {
     showCheck(`
-      <h2 class="lesson-question" tabindex="-1">You've already learned this</h2>
+      <h2 class="step-title" tabindex="-1">You've already learned this</h2>
       <p>This check compares what you know before and after five levels. You've passed most of them already, so there's no "before" left to measure. Nice work.</p>
       <p><a class="card-link" href="learn.html">Find your next level →</a></p>`);
   } else if (state === "learning") {
     const left = CHECK_NEEDED - newLevels();
     showCheck(`
-      <h2 class="lesson-question" tabindex="-1">First check done. Now learn.</h2>
+      <h2 class="step-title" tabindex="-1">First check done. Now learn.</h2>
       <p>Pass ${left} more of these levels to unlock your second check. All five are open to you now, and doing all five gives you the fairest result.</p>
       ${levelList()}
       ${shareBox()}`);
   } else if (state === "ready") {
     showCheck(`
-      <h2 class="lesson-question" tabindex="-1">Ready for your second check?</h2>
+      <h2 class="step-title" tabindex="-1">Ready for your second check?</h2>
       <p>Five different questions on the same five topics, then you'll see both scores.</p>
       ${levelsPassed().every(Boolean) ? "" : `<p>You haven't done every level yet. You can finish them first or check now.</p>${levelList()}`}
       <div class="lesson-nav"><span></span><button type="button" class="btn-gold" data-action="begin">Start the second check →</button></div>
