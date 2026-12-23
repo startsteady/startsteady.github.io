@@ -15,9 +15,13 @@ const authMessage = document.querySelector("#auth-message");
 
 let mode = "login";   // "login", "signup" or "forgot" (login.html#forgot)
 
+// Our emails can land in spam, so say where to look
+const SPAM_TIP = " Can't see it after a minute? Check your spam or junk folder for an email from Start Steady, and mark it as not spam.";
+
 function showMessage(text, type) {
   authMessage.textContent = text;
   authMessage.className = `auth-message ${type || ""}`;
+  if (text && type) authMessage.scrollIntoView({ block: "center" });   // on phones it can be below the screen
 }
 
 // Switch between the Log in, Sign up and Forgot password versions of the form
@@ -83,7 +87,7 @@ authForm.addEventListener("submit", async (event) => {
       if (data.session) {
         window.location.href = "index.html";   // signed in straight away
       } else {
-        showMessage(`Almost there! We've sent a confirmation link to ${email}. Open it to finish creating your account.`, "ok");
+        showMessage(`Almost there! We've sent a confirmation link to ${email}. Open it to finish creating your account.${SPAM_TIP}`, "ok");
         authForm.reset();
       }
     } else {
@@ -112,7 +116,7 @@ async function sendResetLink() {
       redirectTo: new URL("reset.html", window.location.href).href,
     });
     if (error) throw error;
-    showMessage("If there's an account for that email, we've sent a link to reset your password.", "ok");
+    showMessage(`If there's an account for that email, we've sent a link to reset your password.${SPAM_TIP}`, "ok");
   } catch (error) {
     showMessage(friendlyError(error), "error");
   } finally {
